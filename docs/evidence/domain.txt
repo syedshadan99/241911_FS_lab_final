@@ -1,0 +1,60 @@
+﻿
+> nereid-mission@1.0.0 test
+> node --test tests/*.test.cjs
+
+✔ clock correction preserves the fractional milliseconds at Bell (1.0961ms)
+✔ only delivered packets yield readings, with no partial fits (18.0609ms)
+✔ exactly 12 ms is inclusive at both edges (0.8296ms)
+✔ a single 13 ms miss excludes even a low RMS fit (0.2678ms)
+✔ one peak cannot stand in for several nearby emissions (0.2084ms)
+✔ ordered matching leaves a shared peak for the later emission (0.2011ms)
+✔ minimum squares precede the lexicographically earliest peak numbers (0.2482ms)
+✔ equal RMS fits sort by delay, x, y, independent of grid order (0.6891ms)
+✔ Janus has a single delayed fit and a distinct excluded alternative (5.0519ms)
+✔ Mirror preserves both explanations and separates hypothetical arrivals (1.3489ms)
+✔ complete six-peak enumeration independently checks both manifests (51.0814ms)
+✔ archive batches stay together and test labels cannot affect selection or weights (182.292ms)
+✔ development winner refits deterministically and evaluation reproduces all held-out scores (73.3359ms)
+✔ independent logistic equation agrees with serving on every link and evaluation row (2.1991ms)
+✔ rare table cells shrink to the overall rate and unseen cells use it directly (2.4516ms)
+✔ calibration intervals include their lower endpoints and one in the final bin (0.3532ms)
+✔ surface starts empty (1.3567ms)
+✔ local origin (0.1884ms)
+✔ local end (0.1401ms)
+✔ bundle value (0.2265ms)
+✔ empty record (0.2903ms)
+✔ link range (0.2614ms)
+✔ available policy (49.0359ms)
+✔ launch (0.8246ms)
+✔ the complete five-window Mirror policy matches independent enumeration (144.7433ms)
+✔ generated small trees agree on each branch and policy (275.5634ms)
+✔ same score can hide different future relay choices (0.3562ms)
+✔ outcomes share the send cost even if delivery fails (0.2337ms)
+✔ WAIT wins within one millionth even if the send adds a little value (0.281ms)
+✔ tied sends prefer ASCII packet order, regardless of catalogue order (0.1675ms)
+✔ insufficient energy leaves one free action and a terminal continuation (0.1496ms)
+✔ pending receipt is conditioned on the accepted send, never charged twice (0.1697ms)
+✔ Trace completion probability follows the chosen branches (0.2842ms)
+✔ no action remains at review or publication (0.314ms)
+✔ spends on acceptance even when lost and cannot interleave (4.1191ms)
+✔ wait always advances, even at zero energy (0.3879ms)
+✔ distinct surface score and incomplete collections (0.2264ms)
+✔ mission full journal (7.7573ms)
+✔ mirror full journal (5.8109ms)
+✔ reject manifest energy (1.104ms)
+✔ reject manifest cost (0.9292ms)
+✔ reject manifest reference (0.7246ms)
+✔ reject manifest windows (0.592ms)
+✔ reject manifest packet (0.6308ms)
+✔ reject manifest anchor (0.3876ms)
+✔ reject manifest membership (0.3507ms)
+✔ reject manifest range (0.3792ms)
+✔ reject manifest clock (0.3051ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1311.4391

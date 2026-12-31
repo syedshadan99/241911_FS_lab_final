@@ -1,11 +1,44 @@
 {
-  "version": "logit-1",
+  "version": "logit-260244f05e99",
+  "trainingRows": 1440,
+  "featureOrder": [
+    "noise",
+    "turbulence",
+    "range"
+  ],
+  "divisors": [
+    100,
+    100,
+    25
+  ],
+  "constant": 0.6479166666666667,
+  "type": "logit",
   "w": [
     4.990163566717716,
     -4.020388838300421,
     -1.676790426514549,
     -2.6716392349451485
   ],
-  "brier": 0.1636958293096035,
-  "trainingRows": 1440
+  "epochs": 160,
+  "learningRate": 0.025,
+  "trainingCommand": "npm run train",
+  "dataHash": "4f1cedf28ee572bce0b6de289c3f825e5a27c52444d176542abbbfcf7300128e",
+  "seed": null,
+  "order": "archive order, batches 1-90",
+  "brier": 0.18950505254225378,
+  "brierSplit": "development batches 76-90 after fitting batches 1-75",
+  "development": [
+    {
+      "type": "constant",
+      "brier": 0.2391500000000007
+    },
+    {
+      "type": "logit",
+      "brier": 0.18950505254225378
+    },
+    {
+      "type": "table",
+      "brier": 0.1958556386825793
+    }
+  ]
 }
