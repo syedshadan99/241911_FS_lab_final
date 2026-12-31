@@ -1,0 +1,78 @@
+[
+  {
+    "action": "launch"
+  },
+  {
+    "action": "send",
+    "packet": "TX"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "M"
+  },
+  {
+    "action": "resolve",
+    "outcome": "lost"
+  },
+  {
+    "action": "send",
+    "packet": "B"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "LOG"
+  },
+  {
+    "action": "resolve",
+    "outcome": "lost"
+  },
+  {
+    "action": "send",
+    "packet": "M"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "TX"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "wait"
+  },
+  {
+    "action": "send",
+    "packet": "MAP"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "ICE"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "wait"
+  },
+  {
+    "action": "publish"
+  }
+]

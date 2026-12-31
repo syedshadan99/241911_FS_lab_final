@@ -1,0 +1,178 @@
+{
+  "name": "Mirror Basin",
+  "energy": 8,
+  "speed": 1500,
+  "clocks": {
+    "Kite": [
+      1800,
+      21840
+    ],
+    "Bell": [
+      -3300,
+      16640
+    ],
+    "Moth": [
+      650,
+      20730
+    ]
+  },
+  "nodes": {
+    "Kite": [
+      0,
+      0
+    ],
+    "Bell": [
+      1200,
+      0
+    ],
+    "Moth": [
+      0,
+      1200
+    ],
+    "Ice": [
+      1200,
+      1200
+    ]
+  },
+  "grid": [
+    300,
+    600,
+    900,
+    1200,
+    1500
+  ],
+  "delays": [
+    0,
+    160,
+    320,
+    480
+  ],
+  "tolerance": 12,
+  "packets": [
+    {
+      "id": "TX",
+      "source": "Kite",
+      "value": 10,
+      "peaks": [
+        11820,
+        12221,
+        12922
+      ]
+    },
+    {
+      "id": "B",
+      "source": "Bell",
+      "value": 12,
+      "peaks": [
+        8147,
+        8277,
+        8545,
+        8675,
+        9243,
+        9373
+      ]
+    },
+    {
+      "id": "M",
+      "source": "Moth",
+      "value": 12,
+      "peaks": [
+        11609,
+        12011,
+        12308,
+        12709,
+        12713,
+        13412
+      ]
+    },
+    {
+      "id": "MAP",
+      "source": "Moth",
+      "value": 9
+    },
+    {
+      "id": "ICE",
+      "source": "Bell",
+      "value": 8
+    },
+    {
+      "id": "LOG",
+      "source": "Kite",
+      "value": 7
+    }
+  ],
+  "windows": [
+    {
+      "id": "R1",
+      "sender": "Kite",
+      "receiver": "Bell",
+      "cost": 1,
+      "noise": 15,
+      "range": 6,
+      "turbulence": 10
+    },
+    {
+      "id": "R2",
+      "sender": "Bell",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 17,
+      "range": 10,
+      "turbulence": 44
+    },
+    {
+      "id": "R3",
+      "sender": "Moth",
+      "receiver": "Ice",
+      "cost": 3,
+      "noise": 61,
+      "range": 20,
+      "turbulence": 23
+    },
+    {
+      "id": "R4",
+      "sender": "Bell",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 32,
+      "range": 14,
+      "turbulence": 40
+    },
+    {
+      "id": "R5",
+      "sender": "Bell",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 28,
+      "range": 14,
+      "turbulence": 36
+    }
+  ],
+  "sets": [
+    {
+      "id": "Trace",
+      "requires": [
+        "TX",
+        "B",
+        "M"
+      ],
+      "bonus": 38
+    },
+    {
+      "id": "Terrain",
+      "requires": [
+        "MAP",
+        "ICE"
+      ],
+      "bonus": 18
+    },
+    {
+      "id": "Provenance",
+      "requires": [
+        "TX",
+        "LOG"
+      ],
+      "bonus": 11
+    }
+  ]
+}

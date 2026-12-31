@@ -1,0 +1,43 @@
+[
+  {
+    "action": "launch"
+  },
+  {
+    "action": "send",
+    "packet": "TX"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "B"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "M"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "send",
+    "packet": "TX"
+  },
+  {
+    "action": "resolve",
+    "outcome": "received"
+  },
+  {
+    "action": "wait"
+  },
+  {
+    "action": "publish"
+  }
+]

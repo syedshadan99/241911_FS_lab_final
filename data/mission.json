@@ -1,0 +1,223 @@
+{
+  "name": "The Janus Trench",
+  "energy": 17,
+  "speed": 1500,
+  "clocks": {
+    "Kite": [
+      1800,
+      21840
+    ],
+    "Bell": [
+      -3300,
+      16640
+    ],
+    "Moth": [
+      650,
+      20730
+    ]
+  },
+  "nodes": {
+    "Kite": [
+      0,
+      0
+    ],
+    "Bell": [
+      1200,
+      0
+    ],
+    "Moth": [
+      0,
+      1200
+    ],
+    "Ice": [
+      1200,
+      1200
+    ]
+  },
+  "grid": [
+    300,
+    600,
+    900,
+    1200,
+    1500
+  ],
+  "delays": [
+    0,
+    160,
+    320,
+    480
+  ],
+  "tolerance": 12,
+  "packets": [
+    {
+      "id": "TX",
+      "source": "Kite",
+      "value": 10,
+      "peaks": [
+        11820,
+        12221,
+        12922
+      ]
+    },
+    {
+      "id": "B",
+      "source": "Bell",
+      "value": 12,
+      "peaks": [
+        7700,
+        8154,
+        8555,
+        9000,
+        9250,
+        10300
+      ]
+    },
+    {
+      "id": "M",
+      "source": "Moth",
+      "value": 12,
+      "peaks": [
+        10600,
+        12459,
+        12865,
+        13500,
+        13562,
+        14900
+      ]
+    },
+    {
+      "id": "MAP",
+      "source": "Moth",
+      "value": 9
+    },
+    {
+      "id": "ICE",
+      "source": "Bell",
+      "value": 8
+    },
+    {
+      "id": "LOG",
+      "source": "Kite",
+      "value": 7
+    }
+  ],
+  "windows": [
+    {
+      "id": "W1",
+      "sender": "Kite",
+      "receiver": "Bell",
+      "cost": 1,
+      "noise": 15,
+      "range": 6,
+      "turbulence": 10
+    },
+    {
+      "id": "W2",
+      "sender": "Moth",
+      "receiver": "Bell",
+      "cost": 2,
+      "noise": 21,
+      "range": 8,
+      "turbulence": 27
+    },
+    {
+      "id": "W3",
+      "sender": "Bell",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 17,
+      "range": 10,
+      "turbulence": 44
+    },
+    {
+      "id": "W4",
+      "sender": "Kite",
+      "receiver": "Ice",
+      "cost": 3,
+      "noise": 72,
+      "range": 21,
+      "turbulence": 61
+    },
+    {
+      "id": "W5",
+      "sender": "Moth",
+      "receiver": "Ice",
+      "cost": 3,
+      "noise": 61,
+      "range": 20,
+      "turbulence": 23
+    },
+    {
+      "id": "W6",
+      "sender": "Bell",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 32,
+      "range": 14,
+      "turbulence": 40
+    },
+    {
+      "id": "W7",
+      "sender": "Kite",
+      "receiver": "Moth",
+      "cost": 1,
+      "noise": 9,
+      "range": 7,
+      "turbulence": 57
+    },
+    {
+      "id": "W8",
+      "sender": "Moth",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 15,
+      "range": 12,
+      "turbulence": 19
+    },
+    {
+      "id": "W9",
+      "sender": "Bell",
+      "receiver": "Ice",
+      "cost": 2,
+      "noise": 28,
+      "range": 14,
+      "turbulence": 36
+    },
+    {
+      "id": "W10",
+      "sender": "Moth",
+      "receiver": "Ice",
+      "cost": 3,
+      "noise": 35,
+      "range": 17,
+      "turbulence": 53
+    }
+  ],
+  "sets": [
+    {
+      "id": "Trace",
+      "requires": [
+        "TX",
+        "B",
+        "M"
+      ],
+      "bonus": 38
+    },
+    {
+      "id": "Terrain",
+      "requires": [
+        "MAP",
+        "ICE"
+      ],
+      "bonus": 18
+    },
+    {
+      "id": "Provenance",
+      "requires": [
+        "TX",
+        "LOG"
+      ],
+      "bonus": 11
+    }
+  ]
+}
