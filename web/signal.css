@@ -1,0 +1,204 @@
+.sig-room,
+.sig-room > *,
+.sig-grid > * {
+  min-width: 0;
+}
+.sig-room {
+  grid-template-columns: minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+.sig-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.sig-room .rowline {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sig-room h2,
+.sig-room h3,
+.sig-room p:last-child {
+  margin: 0;
+}
+.sig-room h3 + p,
+.sig-room .muted {
+  margin-top: 8px;
+}
+.sig-verdict {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  background: #e1f3e9;
+}
+.sig-verdict h3 {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  letter-spacing: -0.04em;
+  margin: 5px 0;
+}
+.sig-count {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+.sig-note {
+  border-left: 4px solid var(--accent);
+  background: #fff1e6;
+  padding: 15px 19px;
+  border-radius: 0 12px 12px 0;
+}
+.sig-note > * + * {
+  margin-top: 7px;
+}
+.sig-room svg {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #f4f8f6;
+  margin-bottom: 12px;
+}
+.sig-room text {
+  fill: var(--ink);
+  font:
+    12px system-ui,
+    sans-serif;
+}
+.sig-grid .panel > svg {
+  max-width: 370px;
+  margin-inline: auto;
+}
+.sig-pulses svg {
+  min-width: 490px;
+}
+.sig-pulses text {
+  font-size: 14px;
+}
+.sig-options {
+  display: grid;
+  gap: 8px;
+}
+.sig-switch {
+  padding: 3px;
+  border-radius: 10px;
+  display: flex;
+  gap: 3px;
+  background: #edf3f0;
+}
+.sig-switch button,
+.sig-options button {
+  font-size: 0.86rem;
+  padding: 9px 10px;
+  min-height: 40px;
+  border-radius: 8px;
+}
+.sig-switch button {
+  background: transparent;
+  border: 0;
+}
+.sig-options button {
+  white-space: normal;
+  text-align: left;
+}
+.sig-room button[aria-pressed="true"] {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+}
+.sig-options button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+.sig-room details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.sig-room summary {
+  color: var(--teal);
+  font-weight: 600;
+}
+.sig-room table {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+.sig-room :is(td, th) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.sig-event {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 8px;
+}
+.sig-event a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 900px) {
+  .sig-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .sig-event {
+    grid-template-columns: 1fr;
+  }
+  .sig-room .panel {
+    padding: 16px;
+  }
+  .sig-room :is(td, th) {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+}
+@media print {
+  .sig-room,
+  .sig-grid {
+    display: block;
+    color: #000;
+    font-size: 10pt;
+  }
+  .sig-room .panel {
+    break-inside: avoid;
+    margin: 8px 0;
+    padding: 10px;
+  }
+  .sig-room :is(td, th) {
+    padding: 2px 4px;
+    font-size: 9pt;
+  }
+  .sig-room .scroll {
+    overflow: visible;
+  }
+  .sig-room svg {
+    min-width: 0;
+    max-height: 180px;
+  }
+  .sig-room .sig-pulses {
+    break-inside: auto;
+  }
+  .sig-room .sig-pulses tr {
+    break-inside: avoid;
+  }
+  .sig-room .sig-pulses table {
+    margin-bottom: 4px;
+  }
+  .sig-room .sig-pulses .scroll {
+    margin: 6px 0;
+  }
+  .sig-room .sig-pulses svg {
+    max-height: 120px;
+  }
+  .sig-room details {
+    padding: 4px 0;
+  }
+  .sig-options {
+    display: none;
+  }
+}
