@@ -1,0 +1,300 @@
+{
+  "collection": "Nereid | Janus Trench field rehearsal",
+  "base": "http://127.0.0.1:8180",
+  "dive": "pm-afba6c9f-6cde-46fb-b255-0a28a515b486",
+  "runner": "node-pm-shim (newman not installed)",
+  "ranAt": "2026-12-31T10:52:58.346Z",
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Sign in as pilot",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Sign in as relay",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Sign in as scientist",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Inspect mission",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Open a fresh dive",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Scientist cannot launch",
+      "method": "POST",
+      "status": 403,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v1 launch pilot",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Inspect launch alternatives",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v2 send TX",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v3 resolve received",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Changing a packet under an accepted key conflicts",
+      "method": "POST",
+      "status": 409,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v4 send M",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v5 resolve lost",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "In-transit historical state",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v6 send B",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v7 resolve received",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Revisit the advice after W3",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Preview a blackout at W5",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v8 send LOG",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v9 resolve lost",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v10 send M",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v11 resolve received",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v12 send TX",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v13 resolve received",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v14 wait pilot",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v15 send MAP",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v16 resolve received",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v17 send ICE",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v18 resolve received",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v19 wait pilot",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "v20 publish scientist",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Retry W2 receipt after publication",
+      "method": "POST",
+      "status": 201,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Omit TX in isolation",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Verify publication is unchanged",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Read the complete journal",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "Export the published evidence",
+      "method": "GET",
+      "status": 200,
+      "ok": true,
+      "assertions": 1,
+      "failures": []
+    }
+  ]
+}
