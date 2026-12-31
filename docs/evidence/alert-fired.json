@@ -1,0 +1,33 @@
+{
+  "stopRequested": "2026-12-31T10:47:32.588Z",
+  "stopped": "2026-12-31T10:47:36.401Z",
+  "during": {
+    "checked": "2026-12-31T10:47:59.439Z",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "NereidRedundancyLost",
+          "severity": "critical"
+        },
+        "annotations": {
+          "description": "Reachable targets 1. Inspect target errors, health and replica logs. See docs/ALERTS.md.",
+          "summary": "Fewer than two Nereid targets can be scraped"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-31T10:47:37.410898498Z",
+        "value": "1e+00"
+      }
+    ]
+  },
+  "startRequested": "2026-12-31T10:47:59.439Z",
+  "recovered": {
+    "at": "2026-12-31T10:48:06.709Z",
+    "node": "west",
+    "requestId": "9fa35e0c-6959-405d-b467-581e4bbee3e7"
+  },
+  "observedLossMs": 30308,
+  "after": {
+    "checked": "2026-12-31T10:48:10.737Z",
+    "alerts": []
+  }
+}
