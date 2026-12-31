@@ -1,0 +1,100 @@
+{
+  "project": "stage-1798712527047",
+  "prior": "127.0.0.1:5123/nereid@sha256:86c04cd68ef9186cf17dc82a448babb8958877466736a10b6f806b5ccea49840",
+  "candidate": "127.0.0.1:5123/nereid@sha256:f83a6a5e8aeec139dc66d1054ce2d04c76f7970ff36972d93b728d6f1cc73b6e",
+  "steps": [
+    {
+      "at": "2026-12-31T10:22:26.440Z",
+      "action": "Health verified",
+      "result": {
+        "image": "127.0.0.1:5123/nereid@sha256:86c04cd68ef9186cf17dc82a448babb8958877466736a10b6f806b5ccea49840",
+        "release": "8b13039-dev",
+        "replicas": [
+          "east",
+          "west"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T10:22:27.346Z",
+      "action": "Previous publication",
+      "result": {
+        "id": "prior-drift",
+        "release": "8b13039-dev",
+        "version": 20,
+        "score": 107,
+        "verdict": "Delayed",
+        "journal": "85970125efe80e047e7be394a939d41682695d4784edcac87352a6641f0159d0"
+      }
+    },
+    {
+      "at": "2026-12-31T10:23:00.579Z",
+      "action": "Health verified",
+      "result": {
+        "image": "127.0.0.1:5123/nereid@sha256:f83a6a5e8aeec139dc66d1054ce2d04c76f7970ff36972d93b728d6f1cc73b6e",
+        "release": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+        "replicas": [
+          "east",
+          "west"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T10:23:00.754Z",
+      "action": "Staging rejection injected",
+      "result": {
+        "expected": "rejected-98c8deb89c73daee804cdee856d043c8f57f1a70",
+        "actual": "98c8deb89c73daee804cdee856d043c8f57f1a70"
+      }
+    },
+    {
+      "at": "2026-12-31T10:23:32.374Z",
+      "action": "Health verified",
+      "result": {
+        "image": "127.0.0.1:5123/nereid@sha256:86c04cd68ef9186cf17dc82a448babb8958877466736a10b6f806b5ccea49840",
+        "release": "8b13039-dev",
+        "replicas": [
+          "east",
+          "west"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T10:23:32.496Z",
+      "action": "Rollback and previous journal verified",
+      "result": {
+        "id": "prior-drift",
+        "release": "8b13039-dev",
+        "version": 20,
+        "score": 107,
+        "verdict": "Delayed",
+        "journal": "85970125efe80e047e7be394a939d41682695d4784edcac87352a6641f0159d0"
+      }
+    },
+    {
+      "at": "2026-12-31T10:24:00.431Z",
+      "action": "Health verified",
+      "result": {
+        "image": "127.0.0.1:5123/nereid@sha256:f83a6a5e8aeec139dc66d1054ce2d04c76f7970ff36972d93b728d6f1cc73b6e",
+        "release": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+        "replicas": [
+          "east",
+          "west"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-31T10:24:01.167Z",
+      "action": "Candidate verified after clean retry",
+      "result": {
+        "id": "candidate-drift",
+        "release": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+        "version": 20,
+        "score": 107,
+        "verdict": "Delayed",
+        "journal": "8d5fd9abb0cee9376301e483a6f06cd05a712d74f6830e55663b02dd6fec77b8"
+      }
+    }
+  ],
+  "passed": true
+}

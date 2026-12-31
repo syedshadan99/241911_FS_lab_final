@@ -7,6 +7,7 @@ x-env: &env
   SCIENTIST_PASSWORD: ${SCIENTIST_PASSWORD:?}
   SCENARIO: ${SCENARIO:-mission}
 x-api: &api
+  stop_grace_period: 2s
   image: ${IMAGE:-nereid:local}
   depends_on:
     migrate: {condition: service_completed_successfully}
