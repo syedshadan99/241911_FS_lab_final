@@ -40,6 +40,31 @@ test("missing credentials and forbidden actor", async () => {
   await call(path(), command("launch"), "relay", 403);
   assert.equal((await call(path())).version, 0);
 });
+test("expired JWT returns clear 401 message", async (t) => {
+  if (!process.env.JWT_SECRET) {
+    t.skip("JWT_SECRET not set in test environment");
+    return;
+  }
+  const jwt = require("jsonwebtoken");
+  const now = Math.floor(Date.now() / 1000);
+  const expired = jwt.sign(
+    { iat: now - 3600, exp: now - 60 },
+    process.env.JWT_SECRET,
+    {
+      algorithm: "HS256",
+      issuer: "nereid",
+      audience: "console",
+      subject: "pilot",
+    },
+  );
+  const res = await fetch(base + path(), {
+    headers: { Authorization: "Bearer " + expired },
+  });
+  const data = await res.json();
+  assert.equal(res.status, 401);
+  assert.equal(data.message, "Session expired. Sign in again.");
+  assert.equal(res.headers.get("x-request-id"), data.requestId);
+});
 test("strict dto and dive and version syntax", async () => {
   for (const bad of [
     { extra: true },
