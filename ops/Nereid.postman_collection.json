@@ -1,11 +1,12 @@
 {
   "info": {
-    "name": "Nereid",
+    "name": "Nereid | Janus Trench field rehearsal",
+    "description": "Import the matching environment, set the three local role passwords and run all requests in order with Collection Runner or Newman. Use base without a trailing slash. A fresh dive, credentials and JWTs remain local to this run. Uses the supplied Janus manifest and Drift action order.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Sign in",
+      "name": "Sign in as pilot",
       "request": {
         "method": "POST",
         "url": "{{base}}/login",
@@ -17,7 +18,229 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"name\": \"{{role}}\", \"password\": \"{{password}}\"}"
+          "raw": "{{loginBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('dive', 'pm-' + pm.variables.replaceIn('{{$guid}}').toLowerCase());",
+              "const password = pm.environment.get('PILOT_PASSWORD');",
+              "if (!password) throw new Error('Set PILOT_PASSWORD in the selected environment');",
+              "pm.variables.set('loginBody', JSON.stringify({name: 'pilot', password}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign in as pilot\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.role).to.equal('pilot');",
+              "  pm.expect(data.token).to.be.a('string');",
+              "  pm.variables.set('pilotToken', data.token);",
+              "  pm.variables.unset('loginBody');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in as relay",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{loginBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const password = pm.environment.get('RELAY_PASSWORD');",
+              "if (!password) throw new Error('Set RELAY_PASSWORD in the selected environment');",
+              "pm.variables.set('loginBody', JSON.stringify({name: 'relay', password}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign in as relay\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.role).to.equal('relay');",
+              "  pm.expect(data.token).to.be.a('string');",
+              "  pm.variables.set('relayToken', data.token);",
+              "  pm.variables.unset('loginBody');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in as scientist",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{loginBody}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const password = pm.environment.get('SCIENTIST_PASSWORD');",
+              "if (!password) throw new Error('Set SCIENTIST_PASSWORD in the selected environment');",
+              "pm.variables.set('loginBody', JSON.stringify({name: 'scientist', password}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign in as scientist\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.role).to.equal('scientist');",
+              "  pm.expect(data.token).to.be.a('string');",
+              "  pm.variables.set('scientistToken', data.token);",
+              "  pm.variables.unset('loginBody');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inspect mission",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/mission?dive={{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Inspect mission\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.windows).to.have.lengthOf(10);",
+              "  pm.expect(data.windows[0].p).to.be.within(0,1);",
+              "  pm.expect(data.model.version).to.be.a('string');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open a fresh dive",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Open a fresh dive\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(0);",
+              "  pm.expect(data.phase).to.equal('Ready');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scientist cannot launch",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{scientistToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"forbidden\",\"version\":0,\"action\":\"launch\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
       },
       "event": [
@@ -26,139 +249,1250 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 201) pm.collectionVariables.set('token', pm.response.json().token);"
+              "pm.test(\"Scientist cannot launch\", function () {",
+              "  pm.response.to.have.status(403);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.statusCode).to.equal(403);",
+              "});"
             ]
           }
         }
       ]
     },
     {
-      "name": "Manifest",
-      "request": {
-        "method": "GET",
-        "url": "{{base}}/api/mission",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ]
-      }
-    },
-    {
-      "name": "Dive",
-      "request": {
-        "method": "GET",
-        "url": "{{base}}/api/dive/{{dive}}",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ]
-      }
-    },
-    {
-      "name": "Launch",
+      "name": "v1 launch pilot",
       "request": {
         "method": "POST",
         "url": "{{base}}/api/dive/{{dive}}",
         "header": [
           {
-            "key": "Content-Type",
-            "value": "application/json"
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
           },
           {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "key": "Content-Type",
+            "value": "application/json"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"action\": \"launch\", \"version\": 0, \"key\": \"{{$guid}}\"}"
+          "raw": "{\"key\":\"drift-1\",\"version\":0,\"action\":\"launch\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v1 launch pilot\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(1);",
+              "  pm.expect(data.energy).to.equal(17);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Advice",
+      "name": "Inspect launch alternatives",
       "request": {
         "method": "GET",
-        "url": "{{base}}/api/dive/{{dive}}/advice",
+        "url": "{{base}}/api/dive/{{dive}}/advice?at=1",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Inspect launch alternatives\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.choices.map(c => c.packet)).to.have.members(['TX','LOG','WAIT']);",
+              "  pm.expect(data.choices[0].expected).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v2 send TX",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
           }
-        ]
-      }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-2\",\"version\":1,\"action\":\"send\",\"packet\":\"TX\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v2 send TX\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(2);",
+              "  pm.expect(data.energy).to.equal(16);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('TX');",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Journal",
+      "name": "v3 resolve received",
       "request": {
-        "method": "GET",
-        "url": "{{base}}/api/dive/{{dive}}/events",
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
           }
-        ]
-      }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-3\",\"version\":2,\"action\":\"resolve\",\"outcome\":\"received\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v3 resolve received\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(3);",
+              "  pm.expect(data.energy).to.equal(16);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('received');",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Signal",
+      "name": "Changing a packet under an accepted key conflicts",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-2\",\"version\":1,\"action\":\"send\",\"packet\":\"LOG\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Changing a packet under an accepted key conflicts\", function () {",
+              "  pm.response.to.have.status(409);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.statusCode).to.equal(409);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v4 send M",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-4\",\"version\":3,\"action\":\"send\",\"packet\":\"M\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v4 send M\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(4);",
+              "  pm.expect(data.energy).to.equal(14);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('M');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v5 resolve lost",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-5\",\"version\":4,\"action\":\"resolve\",\"outcome\":\"lost\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v5 resolve lost\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(5);",
+              "  pm.expect(data.energy).to.equal(14);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('lost');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "In-transit historical state",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dive/{{dive}}?at=4",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"In-transit historical state\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.pending).to.equal('M');",
+              "  pm.expect(data.version).to.equal(4);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.energy).to.equal(14);",
+              "  pm.expect(data.receipts).to.have.lengthOf(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v6 send B",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-6\",\"version\":5,\"action\":\"send\",\"packet\":\"B\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v6 send B\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(6);",
+              "  pm.expect(data.energy).to.equal(12);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('B');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v7 resolve received",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-7\",\"version\":6,\"action\":\"resolve\",\"outcome\":\"received\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v7 resolve received\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(7);",
+              "  pm.expect(data.energy).to.equal(12);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('received');",
+              "  pm.expect(data.copies.Ice).to.deep.equal(['B']);",
+              "  pm.expect(data.science.verdict).to.equal('Insufficient');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Revisit the advice after W3",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dive/{{dive}}/advice?at=7",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Revisit the advice after W3\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(7);",
+              "  pm.expect(data.choices.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Preview a blackout at W5",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}/preview",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{scientistToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"at\":7,\"probabilities\":{\"W5\":0}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Preview a blackout at W5\", function () {",
+              "  pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.sourceVersion).to.equal(7);",
+              "  pm.expect(data.traceProbability.preview).to.be.within(0,1);",
+              "  pm.expect(data.preview.choices.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v8 send LOG",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-8\",\"version\":7,\"action\":\"send\",\"packet\":\"LOG\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v8 send LOG\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(8);",
+              "  pm.expect(data.energy).to.equal(9);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('LOG');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v9 resolve lost",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-9\",\"version\":8,\"action\":\"resolve\",\"outcome\":\"lost\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v9 resolve lost\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(9);",
+              "  pm.expect(data.energy).to.equal(9);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('lost');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v10 send M",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-10\",\"version\":9,\"action\":\"send\",\"packet\":\"M\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v10 send M\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(10);",
+              "  pm.expect(data.energy).to.equal(6);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('M');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v11 resolve received",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-11\",\"version\":10,\"action\":\"resolve\",\"outcome\":\"received\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v11 resolve received\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(11);",
+              "  pm.expect(data.energy).to.equal(6);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('received');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v12 send TX",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-12\",\"version\":11,\"action\":\"send\",\"packet\":\"TX\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v12 send TX\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(12);",
+              "  pm.expect(data.energy).to.equal(4);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('TX');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v13 resolve received",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-13\",\"version\":12,\"action\":\"resolve\",\"outcome\":\"received\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v13 resolve received\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(13);",
+              "  pm.expect(data.energy).to.equal(4);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('received');",
+              "  pm.expect(data.science.verdict).to.equal('Delayed');",
+              "  pm.expect(data.science.fits[0].delay).to.equal(320);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v14 wait pilot",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-14\",\"version\":13,\"action\":\"wait\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v14 wait pilot\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(14);",
+              "  pm.expect(data.energy).to.equal(4);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v15 send MAP",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-15\",\"version\":14,\"action\":\"send\",\"packet\":\"MAP\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v15 send MAP\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(15);",
+              "  pm.expect(data.energy).to.equal(2);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('MAP');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v16 resolve received",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-16\",\"version\":15,\"action\":\"resolve\",\"outcome\":\"received\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v16 resolve received\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(16);",
+              "  pm.expect(data.energy).to.equal(2);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('received');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v17 send ICE",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-17\",\"version\":16,\"action\":\"send\",\"packet\":\"ICE\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v17 send ICE\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(17);",
+              "  pm.expect(data.energy).to.equal(0);",
+              "  pm.expect(data.phase).to.equal('InTransit');",
+              "  pm.expect(data.pending).to.equal('ICE');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v18 resolve received",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-18\",\"version\":17,\"action\":\"resolve\",\"outcome\":\"received\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v18 resolve received\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(18);",
+              "  pm.expect(data.energy).to.equal(0);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.receipts[data.receipts.length - 1].result).to.equal('received');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v19 wait pilot",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{pilotToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-19\",\"version\":18,\"action\":\"wait\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v19 wait pilot\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(19);",
+              "  pm.expect(data.energy).to.equal(0);",
+              "  pm.expect(data.phase).to.equal('Review');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "v20 publish scientist",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{scientistToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-20\",\"version\":19,\"action\":\"publish\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"v20 publish scientist\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(20);",
+              "  pm.expect(data.energy).to.equal(0);",
+              "  pm.expect(data.phase).to.equal('Published');",
+              "  pm.expect(data.science.verdict).to.equal('Delayed');",
+              "  pm.expect(data.science.fits[0].delay).to.equal(320);",
+              "  pm.expect(data.score.total).to.equal(107);",
+              "  pm.expect(data.score.base).to.equal(51);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retry W2 receipt after publication",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/dive/{{dive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"drift-5\",\"version\":4,\"action\":\"resolve\",\"outcome\":\"lost\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retry W2 receipt after publication\", function () {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.version).to.equal(5);",
+              "  pm.expect(data.phase).to.equal('Open');",
+              "  pm.expect(data.energy).to.equal(14);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Omit TX in isolation",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dive/{{dive}}/analysis?at=20&omit=TX",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{scientistToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Omit TX in isolation\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.verdict).to.equal('Insufficient');",
+              "  pm.expect(data.missing).to.deep.equal(['TX']);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify publication is unchanged",
       "request": {
         "method": "GET",
         "url": "{{base}}/api/dive/{{dive}}/analysis",
         "header": [
           {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
             "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "value": "Bearer {{scientistToken}}"
           }
         ]
-      }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Verify publication is unchanged\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.verdict).to.equal('Delayed');",
+              "  pm.expect(data.fits[0].records[0].peaks).to.deep.equal([2,3,5]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read the complete journal",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dive/{{dive}}/events",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{relayToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read the complete journal\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.have.lengthOf(20);",
+              "  data.forEach((event, i) => pm.expect(event.version).to.equal(i + 1));",
+              "  pm.expect(data[19].actor).to.equal('scientist');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export the published evidence",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/dive/{{dive}}/export?at=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{scientistToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Export the published evidence\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.events).to.have.lengthOf(20);",
+              "  pm.expect(data.manifest.windows).to.have.lengthOf(10);",
+              "  pm.expect(data.state.score.total).to.equal(107);",
+              "  pm.expect(data.dive).to.equal(pm.variables.get('dive'));",
+              "  pm.expect(data.opening.version).to.equal(0);",
+              "});"
+            ]
+          }
+        }
+      ]
     }
   ],
-  "variable": [
+  "event": [
     {
-      "key": "base",
-      "value": "http://127.0.0.1:3000"
-    },
-    {
-      "key": "role",
-      "value": "pilot"
-    },
-    {
-      "key": "password",
-      "value": ""
-    },
-    {
-      "key": "dive",
-      "value": "postman"
-    },
-    {
-      "key": "token",
-      "value": ""
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Response identifies request and replica', function () {",
+          "  pm.response.to.have.header('X-Request-Id');",
+          "  pm.response.to.have.header('X-Node');",
+          "});"
+        ]
+      }
     }
   ]
 }

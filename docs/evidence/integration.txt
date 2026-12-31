@@ -1,0 +1,17 @@
+﻿✔ missing credentials and forbidden actor (397.3793ms)
+✔ strict dto and dive and version syntax (82.9345ms)
+✔ served forecast matches independently evaluated logistic equation (4.8815ms)
+✔ racing first launches and subsequent commands commit exactly once (60.6139ms)
+✔ unknown packet, not held and no extra payloads. Rejections do not consume keys (69.6774ms)
+✔ original command and receipt response replay verbatim after later writes (103.6358ms)
+✔ previews are isolated, validate identifiers and report changes (595.5726ms)
+it-1798711827075-field Published 20
+✔ historical cache isolation, receipt boundary, replay and immutable publication (687.5879ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2862.923

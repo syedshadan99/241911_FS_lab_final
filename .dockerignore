@@ -8,3 +8,10 @@ coverage
 *.log
 
 exports/
+test-results/
+playwright-report/
+*.zip
+*.bundle
+docs/
+doc/
+*.pdf

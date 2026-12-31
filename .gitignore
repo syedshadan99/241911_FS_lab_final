@@ -8,3 +8,7 @@ coverage
 *.log
 
 exports/
+test-results/
+playwright-report/
+*.zip
+*.bundle

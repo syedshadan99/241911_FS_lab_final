@@ -1,0 +1,19 @@
+groups:
+  - name: nereid
+    rules:
+      - alert: NereidRedundancyLost
+        expr: (sum(up{job="nereid"}) or vector(0)) < 2
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: Fewer than two Nereid targets can be scraped
+          description: 'Reachable targets {{ $value }}. Inspect target errors, health and replica logs. See docs/ALERTS.md.'
+      - alert: NereidSlowResponses
+        expr: histogram_quantile(0.95, sum by (le) (rate(nereid_http_seconds_bucket{job="nereid"}[2m]))) > 0.5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: The two-minute HTTP p95 exceeds 500 ms
+          description: 'Estimated p95 {{ $value }} seconds. Inspect per-replica latency, cache, database waits and request logs. See docs/ALERTS.md.'

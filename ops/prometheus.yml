@@ -1,6 +1,10 @@
 global:
-  scrape_interval: 5s
+  scrape_interval: 3s
+  scrape_timeout: 2s
+  evaluation_interval: 3s
+rule_files:
+  - /etc/prometheus/alerts.yml
 scrape_configs:
-  - dive_name: nereid
+  - job_name: nereid
     static_configs:
       - targets: ['east:3000', 'west:3000']

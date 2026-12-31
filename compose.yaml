@@ -1,21 +1,19 @@
+x-env: &env
+  DATABASE_URL: postgres://ocean:${DB_PASSWORD:?}@db:5432/ocean
+  REDIS_URL: redis://cache:6379
+  JWT_SECRET: ${JWT_SECRET:?}
+  PILOT_PASSWORD: ${PILOT_PASSWORD:?}
+  RELAY_PASSWORD: ${RELAY_PASSWORD:?}
+  SCIENTIST_PASSWORD: ${SCIENTIST_PASSWORD:?}
+  SCENARIO: ${SCENARIO:-mission}
 x-api: &api
   image: ${IMAGE:-nereid:local}
-  build: .
-  environment:
-    DATABASE_URL: postgres://ocean:${DB_PASSWORD:?}@db:5432/ocean
-    REDIS_URL: redis://cache:6379
-    JWT_SECRET: ${JWT_SECRET:?}
-    PILOT_PASSWORD: ${PILOT_PASSWORD:?}
-    RELAY_PASSWORD: ${RELAY_PASSWORD:?}
-    SCIENTIST_PASSWORD: ${SCIENTIST_PASSWORD:?}
   depends_on:
-    db:
-      condition: service_healthy
-    cache:
-      condition: service_started
+    migrate: {condition: service_completed_successfully}
+    cache: {condition: service_started}
   healthcheck:
     test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
-    interval: 5s
+    interval: 4s
     timeout: 4s
     retries: 20
 services:
@@ -25,28 +23,53 @@ services:
       POSTGRES_USER: ocean
       POSTGRES_PASSWORD: ${DB_PASSWORD:?}
       POSTGRES_DB: ocean
-    volumes:
-      - pg:/var/lib/postgresql/data
-      - ./ops/schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+    volumes: ["pg:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U ocean -d ocean -h 127.0.0.1"]
       interval: 3s
       retries: 30
+  migrate:
+    image: ${IMAGE:-nereid:local}
+    environment:
+      DATABASE_URL: postgres://ocean:${DB_PASSWORD:?}@db:5432/ocean
+      SCENARIO: ${SCENARIO:-mission}
+    command: ["node","dist/persistence/migrate.js"]
+    depends_on:
+      db: {condition: service_healthy}
   cache:
     image: redis:7-alpine
-  east: *api
-  west: *api
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+  east:
+    <<: *api
+    environment:
+      <<: *env
+      INSTANCE_ID: east
+  west:
+    <<: *api
+    environment:
+      <<: *env
+      INSTANCE_ID: west
   edge:
     image: nginx:alpine
-    ports: ["127.0.0.1:8080:80"]
+    ports: ["127.0.0.1:${EDGE_PORT:-8080}:80"]
     volumes: ["./ops/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on:
       east: {condition: service_healthy}
       west: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1/health"]
+      interval: 5s
   prometheus:
     image: prom/prometheus:v3.5.0
-    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
     ports: ["127.0.0.1:9090:9090"]
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:9090/-/ready"]
+      interval: 5s
   grafana:
     image: grafana/grafana:12.1.0
     environment:
@@ -56,5 +79,9 @@ services:
       - ./ops/datasource.yml:/etc/grafana/provisioning/datasources/ocean.yml:ro
       - ./ops/dashboard.yml:/etc/grafana/provisioning/dashboards/ocean.yml:ro
       - ./ops/board.json:/var/lib/grafana/dashboards/board.json:ro
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:3000/api/health"]
+      interval: 5s
 volumes:
   pg:
+
