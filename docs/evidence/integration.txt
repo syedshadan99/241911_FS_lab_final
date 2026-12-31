@@ -1,4 +1,4 @@
-﻿✔ missing credentials and forbidden actor (397.3793ms)
+✔ missing credentials and forbidden actor (397.3793ms)
 ✔ strict dto and dive and version syntax (82.9345ms)
 ✔ served forecast matches independently evaluated logistic equation (4.8815ms)
 ✔ racing first launches and subsequent commands commit exactly once (60.6139ms)

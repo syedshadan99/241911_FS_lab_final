@@ -1,0 +1,603 @@
+{
+  "id": "resilience-1798712004986",
+  "samples": [
+    {
+      "label": "launch",
+      "at": "2026-12-31T10:13:26.199Z",
+      "ms": 76.3261,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "ff34dd57-d048-4346-8ce0-e52f4146d986",
+      "status": 201,
+      "version": 1,
+      "energy": 17,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "cold",
+      "at": "2026-12-31T10:13:26.282Z",
+      "ms": 32.02449999999999,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "45b51b99-7e5b-4eb8-bc27-55d67e3a672d",
+      "status": 200,
+      "version": 1,
+      "energy": 17,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "warm",
+      "at": "2026-12-31T10:13:27.163Z",
+      "ms": 12.168099999999868,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "80600d5c-561b-4c88-8612-cca2f3f61b40",
+      "status": 200,
+      "version": 1,
+      "energy": 17,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:28.062Z",
+      "ms": 22.79110000000037,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "0ce33e0e-7c58-4add-9e43-fa2b4369bbb0",
+      "status": 201,
+      "version": 2,
+      "energy": 16,
+      "phase": "InTransit",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "after send",
+      "at": "2026-12-31T10:13:28.085Z",
+      "ms": 6.235700000000179,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "070a676f-61a8-41e2-87e3-b027ef84eac1",
+      "status": 200,
+      "version": 2,
+      "energy": 16,
+      "phase": "InTransit",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:29.563Z",
+      "ms": 13.081699999999728,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "d7e420e2-6825-41a8-b564-fd9503fddbca",
+      "status": 201,
+      "version": 3,
+      "energy": 16,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "offline",
+      "at": "2026-12-31T10:13:29.577Z",
+      "ms": 6.298299999999472,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "180dc93b-2258-4b94-b4e7-8f941559e8d7",
+      "status": 200,
+      "version": 3,
+      "energy": 16,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "reconnected",
+      "at": "2026-12-31T10:13:36.585Z",
+      "ms": 10.844100000000253,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "a5a5da23-2220-460e-ad78-7d2ec2a9dbcb",
+      "status": 200,
+      "version": 3,
+      "energy": 16,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "rewarmed",
+      "at": "2026-12-31T10:13:37.702Z",
+      "ms": 11.723799999999756,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "fc8d3b70-a281-4561-9358-11443e002eb5",
+      "status": 200,
+      "version": 3,
+      "energy": 16,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "database offline health",
+      "at": "2026-12-31T10:13:39.847Z",
+      "ms": 3019.006300000001,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "68f82b7c-d276-40c1-9d9e-64dff718bb9b",
+      "status": 503
+    },
+    {
+      "label": "database offline warm read",
+      "at": "2026-12-31T10:13:46.468Z",
+      "ms": 3007.1429000000026,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "aa1243f4-7924-46b5-af54-dc4c247173da",
+      "status": 503
+    },
+    {
+      "label": "database recovered",
+      "at": "2026-12-31T10:13:53.794Z",
+      "ms": 18.05590000000302,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "f82888f0-7d9e-4a03-84ad-9f83f215ed97",
+      "status": 200
+    },
+    {
+      "label": "journal after restart",
+      "at": "2026-12-31T10:13:53.812Z",
+      "ms": 22.76550000000134,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "cf345395-3c60-4072-8f00-9efde081c1d6",
+      "status": 200
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:53.837Z",
+      "ms": 21.71730000000025,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "9ee4139f-945e-4b4c-8531-8abab021b424",
+      "status": 201,
+      "version": 4,
+      "energy": 14,
+      "phase": "InTransit",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:53.859Z",
+      "ms": 13.320400000000518,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "6fd5e9d3-e6a8-4bbd-ba58-facad73ff453",
+      "status": 201,
+      "version": 5,
+      "energy": 14,
+      "phase": "Open",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:53.872Z",
+      "ms": 13.768199999998615,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "1551f9a3-e3f9-4378-9173-c594005253e6",
+      "status": 201,
+      "version": 6,
+      "energy": 12,
+      "phase": "InTransit",
+      "score": 0,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:53.886Z",
+      "ms": 11.81369999999879,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "16379458-daac-4ed1-83b4-b82c996671ab",
+      "status": 201,
+      "version": 7,
+      "energy": 12,
+      "phase": "Open",
+      "score": 12,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:53.898Z",
+      "ms": 11.21900000000096,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "96bb9760-ad3b-44ec-98e5-5e275f8ac660",
+      "status": 201,
+      "version": 8,
+      "energy": 9,
+      "phase": "InTransit",
+      "score": 12,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:53.909Z",
+      "ms": 13.353699999999662,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "13384c31-cb85-486c-b3c7-19984a2f0906",
+      "status": 201,
+      "version": 9,
+      "energy": 9,
+      "phase": "Open",
+      "score": 12,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:53.923Z",
+      "ms": 8.86120000000301,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "1cf58e1e-a9f3-459d-98ad-f24d6615906e",
+      "status": 201,
+      "version": 10,
+      "energy": 6,
+      "phase": "InTransit",
+      "score": 12,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:53.931Z",
+      "ms": 10.278800000000047,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "99eca43b-3ca6-40d3-bcc6-58c09e955b18",
+      "status": 201,
+      "version": 11,
+      "energy": 6,
+      "phase": "Open",
+      "score": 24,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:53.942Z",
+      "ms": 11.489300000001094,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "121f5f88-95b1-4839-ab14-a0631b70a848",
+      "status": 201,
+      "version": 12,
+      "energy": 4,
+      "phase": "InTransit",
+      "score": 24,
+      "verdict": "Insufficient"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:53.953Z",
+      "ms": 11.802999999999884,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "868ea423-14f0-4d2e-b27e-20a14075a6b2",
+      "status": 201,
+      "version": 13,
+      "energy": 4,
+      "phase": "Open",
+      "score": 72,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "wait",
+      "at": "2026-12-31T10:13:53.965Z",
+      "ms": 13.072000000000116,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "1e885b61-8dcb-469f-8855-2cff34ecb4d2",
+      "status": 201,
+      "version": 14,
+      "energy": 4,
+      "phase": "Open",
+      "score": 72,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:53.978Z",
+      "ms": 11.182600000000093,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "2cfc6201-dc52-44bb-b99c-d7429f00ab7b",
+      "status": 201,
+      "version": 15,
+      "energy": 2,
+      "phase": "InTransit",
+      "score": 72,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:53.990Z",
+      "ms": 14.978800000000774,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "37a601d1-f47f-4bdb-8192-8940007e6fa3",
+      "status": 201,
+      "version": 16,
+      "energy": 2,
+      "phase": "Open",
+      "score": 81,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "send",
+      "at": "2026-12-31T10:13:54.005Z",
+      "ms": 13.542600000000675,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "0d6b949e-6877-40d0-9a1c-fbef3b584e5d",
+      "status": 201,
+      "version": 17,
+      "energy": 0,
+      "phase": "InTransit",
+      "score": 81,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "resolve",
+      "at": "2026-12-31T10:13:54.018Z",
+      "ms": 11.634099999999307,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "351e169f-a26b-44b1-8da4-81cb8331ec3e",
+      "status": 201,
+      "version": 18,
+      "energy": 0,
+      "phase": "Open",
+      "score": 107,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "wait",
+      "at": "2026-12-31T10:13:54.030Z",
+      "ms": 14.84979999999996,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "8a8b2f6a-81b8-4140-8943-fdaa61299fc5",
+      "status": 201,
+      "version": 19,
+      "energy": 0,
+      "phase": "Review",
+      "score": 107,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "publish",
+      "at": "2026-12-31T10:13:54.045Z",
+      "ms": 13.43239999999787,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "e65e087b-5489-42c8-b5b8-01904ded9db4",
+      "status": 201,
+      "version": 20,
+      "energy": 0,
+      "phase": "Published",
+      "score": 107,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "historical publication",
+      "at": "2026-12-31T10:13:54.059Z",
+      "ms": 12.868600000001607,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "f220cce5-10ef-4844-a15d-1d9bcff200a5",
+      "status": 200,
+      "version": 20,
+      "energy": 0,
+      "phase": "Published",
+      "score": 107,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "historical publication",
+      "at": "2026-12-31T10:13:54.072Z",
+      "ms": 5.437999999998283,
+      "node": "west",
+      "release": "8b13039-dev",
+      "requestId": "7d680b57-a191-42d8-bb42-193054ee1117",
+      "status": 200,
+      "version": 20,
+      "energy": 0,
+      "phase": "Published",
+      "score": 107,
+      "verdict": "Delayed"
+    },
+    {
+      "label": "final journal",
+      "at": "2026-12-31T10:13:54.078Z",
+      "ms": 6.7048999999969965,
+      "node": "east",
+      "release": "8b13039-dev",
+      "requestId": "951e8346-c62e-4ed8-92e3-774709b38d10",
+      "status": 200
+    }
+  ],
+  "deltas": [
+    {
+      "label": "cold",
+      "hit": 0,
+      "miss": 1,
+      "offline": 0
+    },
+    {
+      "label": "warm",
+      "hit": 1,
+      "miss": 0,
+      "offline": 0
+    },
+    {
+      "label": "after send",
+      "hit": 0,
+      "miss": 1,
+      "offline": 0
+    },
+    {
+      "label": "offline",
+      "hit": 0,
+      "miss": 0,
+      "offline": 1
+    },
+    {
+      "label": "reconnected",
+      "hit": 0,
+      "miss": 1,
+      "offline": 0
+    },
+    {
+      "label": "rewarmed",
+      "hit": 1,
+      "miss": 0,
+      "offline": 0
+    }
+  ],
+  "journal": [
+    {
+      "requestId": "ff34dd57-d048-4346-8ce0-e52f4146d986",
+      "key": "c0",
+      "version": 1,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "0ce33e0e-7c58-4add-9e43-fa2b4369bbb0",
+      "key": "c1",
+      "version": 2,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "d7e420e2-6825-41a8-b564-fd9503fddbca",
+      "key": "c2",
+      "version": 3,
+      "actor": "relay"
+    },
+    {
+      "requestId": "9ee4139f-945e-4b4c-8531-8abab021b424",
+      "key": "c3",
+      "version": 4,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "6fd5e9d3-e6a8-4bbd-ba58-facad73ff453",
+      "key": "c4",
+      "version": 5,
+      "actor": "relay"
+    },
+    {
+      "requestId": "1551f9a3-e3f9-4378-9173-c594005253e6",
+      "key": "c5",
+      "version": 6,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "16379458-daac-4ed1-83b4-b82c996671ab",
+      "key": "c6",
+      "version": 7,
+      "actor": "relay"
+    },
+    {
+      "requestId": "96bb9760-ad3b-44ec-98e5-5e275f8ac660",
+      "key": "c7",
+      "version": 8,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "13384c31-cb85-486c-b3c7-19984a2f0906",
+      "key": "c8",
+      "version": 9,
+      "actor": "relay"
+    },
+    {
+      "requestId": "1cf58e1e-a9f3-459d-98ad-f24d6615906e",
+      "key": "c9",
+      "version": 10,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "99eca43b-3ca6-40d3-bcc6-58c09e955b18",
+      "key": "c10",
+      "version": 11,
+      "actor": "relay"
+    },
+    {
+      "requestId": "121f5f88-95b1-4839-ab14-a0631b70a848",
+      "key": "c11",
+      "version": 12,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "868ea423-14f0-4d2e-b27e-20a14075a6b2",
+      "key": "c12",
+      "version": 13,
+      "actor": "relay"
+    },
+    {
+      "requestId": "1e885b61-8dcb-469f-8855-2cff34ecb4d2",
+      "key": "c13",
+      "version": 14,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "2cfc6201-dc52-44bb-b99c-d7429f00ab7b",
+      "key": "c14",
+      "version": 15,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "37a601d1-f47f-4bdb-8192-8940007e6fa3",
+      "key": "c15",
+      "version": 16,
+      "actor": "relay"
+    },
+    {
+      "requestId": "0d6b949e-6877-40d0-9a1c-fbef3b584e5d",
+      "key": "c16",
+      "version": 17,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "351e169f-a26b-44b1-8da4-81cb8331ec3e",
+      "key": "c17",
+      "version": 18,
+      "actor": "relay"
+    },
+    {
+      "requestId": "8a8b2f6a-81b8-4140-8943-fdaa61299fc5",
+      "key": "c18",
+      "version": 19,
+      "actor": "pilot"
+    },
+    {
+      "requestId": "e65e087b-5489-42c8-b5b8-01904ded9db4",
+      "key": "c19",
+      "version": 20,
+      "actor": "scientist"
+    }
+  ],
+  "verified": true
+}

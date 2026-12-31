@@ -36,15 +36,13 @@ export class Ledger {
   }
   async events(id: string, at?: number) {
     await this.ready();
-    return db
-      .getRepository(Decision)
-      .find({
-        where: {
-          dive: id,
-          ...(at !== undefined ? { version: LessThanOrEqual(at) } : {}),
-        },
-        order: { version: "ASC" },
-      });
+    return db.getRepository(Decision).find({
+      where: {
+        dive: id,
+        ...(at !== undefined ? { version: LessThanOrEqual(at) } : {}),
+      },
+      order: { version: "ASC" },
+    });
   }
   async context(id: string, cut?: number) {
     await this.ready();

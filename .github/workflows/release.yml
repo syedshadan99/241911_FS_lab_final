@@ -1,53 +1,158 @@
 name: Mission
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rollback_drill:
+        description: Reject the candidate on staging and verify recovery
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      image_id: ${{ steps.build.outputs.id }}
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build && npm test
-      - run: node scripts/setup.cjs && docker build -t nereid:local . && docker compose up --no-build -d --wait
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+      - run: mkdir -p ci && npm ci
+      - run: npm run check && bash -n ops/release.sh
+      - run: npm run build
+      - name: Domain and API tests
+        run: |
+          node --test --test-reporter=junit --test-reporter-destination=ci/unit.xml tests/*.test.cjs
+          node scripts/oracle.cjs
+          node scripts/policy.cjs > ci/policy.json
+      - name: Browser journeys
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: ci/browser.xml
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e -- --reporter=line,junit
+      - name: Build once for testing and publication
+        id: build
+        run: |
+          docker build --build-arg RELEASE_ID="$GITHUB_SHA" -t nereid:local .
+          docker save nereid:local -o "$RUNNER_TEMP/nereid.tar"
+          echo "id=$(docker image inspect -f '{{.Id}}' nereid:local)" >> "$GITHUB_OUTPUT"
+      - name: Test the candidate against PostgreSQL and Redis
+        env:
+          BASE_URL: http://127.0.0.1:8080
+        run: |
+          node scripts/setup.cjs
+          docker compose up -d --no-build --wait --wait-timeout 240
+          curl -fsS "$BASE_URL/health" > ci/health.json
+          jq -e --arg sha "$GITHUB_SHA" '.ok and .release == $sha' ci/health.json
+          node --env-file=.env --test --test-reporter=junit --test-reporter-destination=ci/integration.xml tests/integration/*.test.cjs
+          node --env-file=.env scripts/rehearsal.cjs
+          node --env-file=.env scripts/load.cjs
+          cp docs/evidence/load-healthy.json ci/
+      - name: Inspect locked dependencies
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm audit --audit-level=high --json > ci/dependencies.json
+      - name: Scan image contents
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          docker run --rm -v "$RUNNER_TEMP/nereid.tar:/candidate.tar:ro" aquasec/trivy:0.65.0 \
+            image --input /candidate.tar --scanners vuln --ignore-unfixed \
+            --severity HIGH,CRITICAL --exit-code 1 --format json > ci/container.json
       - if: always()
-        run: docker compose down
+        run: if test -f .env; then docker compose down; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-${{ github.sha }}
+          path: ci/
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: verified-image
+          path: ${{ runner.temp }}/nereid.tar
+          retention-days: 2
+          if-no-files-found: error
+          compression-level: 0
+
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    permissions: {contents: read, packages: write}
+    permissions:
+      contents: read
+      packages: write
     outputs:
-      image: ${{ steps.image.outputs.ref }}
+      image: ${{ steps.push.outputs.image }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: verified-image}
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - id: image
+      - id: push
+        env:
+          TESTED_ID: ${{ needs.verify.outputs.image_id }}
         run: |
+          docker load -i nereid.tar
+          test "$(docker image inspect -f '{{.Id}}' nereid:local)" = "$TESTED_ID"
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build -t "$repo:$GITHUB_SHA" .
-          docker push "$repo:$GITHUB_SHA"
-          echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
-  deploy:
-    if: vars.ENABLE_RELEASE == 'yes'
+          docker tag nereid:local "$repo:$GITHUB_SHA"
+          docker push "$repo:$GITHUB_SHA" | tee push.log
+          digest=$(awk '$2 == "digest:" { print $3 }' push.log)
+          [[ $digest =~ ^sha256:[a-f0-9]{64}$ ]]
+          image="$repo@$digest"
+          docker pull "$image"
+          test "$(docker image inspect -f '{{.Id}}' "$image")" = "$TESTED_ID"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          jq -n --arg image "$image" --arg id "$TESTED_ID" --arg revision "$GITHUB_SHA" \
+            --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{image:$image,id:$id,revision:$revision,run:$run,board:"T82"}' > registry.json
+      - uses: actions/upload-artifact@v4
+        with: {name: registry, path: registry.json}
+
+  staging:
     needs: publish
-    runs-on: [self-hosted, nereid]
-    environment: mission
-    concurrency: nereid-release
+    if: vars.ENABLE_RELEASE == 'yes'
+    runs-on: [self-hosted, linux, nereid-staging]
+    environment: staging
+    concurrency: nereid-staging
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: bash ops/release.sh
         env:
+          TARGET: staging
           IMAGE: ${{ needs.publish.outputs.image }}
           RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+          ROLLBACK_DRILL: ${{ inputs.rollback_drill }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: staging, path: delivery.jsonl}
+
+  mission:
+    needs: [publish, staging]
+    if: vars.ENABLE_RELEASE == 'yes' && !inputs.rollback_drill
+    runs-on: [self-hosted, linux, nereid-mission]
+    environment: mission
+    concurrency: nereid-mission
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: bash ops/release.sh
+        env:
+          TARGET: mission
+          IMAGE: ${{ needs.publish.outputs.image }}
+          RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: mission, path: delivery.jsonl}

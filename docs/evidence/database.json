@@ -1,0 +1,145 @@
+{
+  "server": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "upgrade": {
+    "first": "Applied [ 'Starter1700000000001', 'Freeze1700000000002' ]",
+    "second": "Applied []",
+    "migrations": [
+      "Starter1700000000001",
+      "Freeze1700000000002"
+    ],
+    "legacyStatePreserved": true,
+    "legacyResponseReplayed": true,
+    "modelId": "logit-260244f05e99",
+    "manifestId": "f424859b2ea90c40b209f7ccb911aa277a2fee38b635fc7271ae9f97dc46b1fb"
+  },
+  "lock": {
+    "holder": 63,
+    "waiter": 60,
+    "unrelatedMs": 57.10229999999956,
+    "unrelatedVersion": 1,
+    "timeout": {
+      "code": "55P03",
+      "elapsedMs": 2006.9497999999994
+    },
+    "blockedJournalRows": 0,
+    "afterRelease": {
+      "commits": 1,
+      "conflicts": 1
+    }
+  },
+  "protectedBefore": [
+    "update",
+    "delete",
+    "truncate",
+    "frozen"
+  ],
+  "lookup": {
+    "syntheticDives": 2000,
+    "rows": 40022,
+    "sql": "SELECT seq,dive,version,actor,key,command,snapshot,\"at\",\"manifestId\",\"modelId\",\"requestId\",release\n      FROM decision WHERE dive=$1 AND version=$2",
+    "params": [
+      "sample-1000",
+      7
+    ],
+    "analysis": {
+      "Plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "decision_dive_version_key",
+        "Relation Name": "decision",
+        "Alias": "decision",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.31,
+        "Plan Rows": 1,
+        "Plan Width": 532,
+        "Actual Startup Time": 0.024,
+        "Actual Total Time": 0.025,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "(((dive)::text = 'sample-1000'::text) AND (version = 7))",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 3,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.043,
+      "Triggers": [],
+      "Execution Time": 0.048
+    }
+  },
+  "protectedAfter": [
+    "update",
+    "delete",
+    "truncate",
+    "frozen"
+  ],
+  "restore": {
+    "source": "7725408468122107938",
+    "target": "7725408560139198498",
+    "dumpBytes": 14471,
+    "dive": "upgrade-janus",
+    "events": 20,
+    "phase": "Published",
+    "score": 107,
+    "verdict": "Delayed",
+    "identicalExport": true,
+    "retryVersion": 3,
+    "resumedOtherDive": 2,
+    "replay": {
+      "identical": true,
+      "version": 20,
+      "energy": 0,
+      "holdings": {
+        "Kite": [
+          "TX",
+          "LOG"
+        ],
+        "Bell": [
+          "B",
+          "ICE",
+          "TX"
+        ],
+        "Moth": [
+          "M",
+          "MAP"
+        ],
+        "Ice": [
+          "B",
+          "M",
+          "TX",
+          "MAP",
+          "ICE"
+        ]
+      },
+      "inTransit": {
+        "version": 2,
+        "phase": "InTransit",
+        "energy": 16,
+        "pending": "TX",
+        "receipts": [],
+        "surface": []
+      }
+    }
+  }
+}
