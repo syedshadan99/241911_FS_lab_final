@@ -1,0 +1,38 @@
+{
+  "revision": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+  "results": [
+    {
+      "id": "unchanged",
+      "release": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+      "manifestId": "f424859b2ea90c40b209f7ccb911aa277a2fee38b635fc7271ae9f97dc46b1fb",
+      "originalScore": 107,
+      "phase": "Published",
+      "version": 20,
+      "total": 107,
+      "expected": "Delayed",
+      "replay": true
+    },
+    {
+      "id": "bonus-plus-ten",
+      "release": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+      "manifestId": "6146c7e40cd69b7581bbc89da9642d4ea407e595b5e5cd48d0dc07b4f7ba3a8a",
+      "originalScore": 107,
+      "phase": "Published",
+      "version": 20,
+      "total": 117,
+      "expected": "Delayed",
+      "replay": true
+    },
+    {
+      "id": "passage",
+      "release": "98c8deb89c73daee804cdee856d043c8f57f1a70",
+      "manifestId": "b801b8ef56e7fba1f1091b9dc401ebe3913be3c7a83b01563430f10b4e1a376c",
+      "originalScore": 107,
+      "phase": "Published",
+      "version": 11,
+      "total": 72,
+      "expected": "Ambiguous",
+      "replay": true
+    }
+  ]
+}
