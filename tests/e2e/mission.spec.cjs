@@ -45,76 +45,85 @@ test("three separate sessions publish Drift and trace a finding at desktop and p
     await sign(pages[role], role, id);
   }
   const { pilot, relay, scientist } = pages;
-  let n = 0;
-  for (const { action, packet, outcome } of require("../../data/drift.json")) {
-    const p =
-      action === "resolve" ? relay : action === "publish" ? scientist : pilot;
-    if (n > 2) await p.reload();
-    await version(p, n);
-    if (n === 1) {
-      await expect(p.getByText("Send TX", { exact: true })).toBeVisible();
-      await snap(p, "desk");
-      await fits(p);
+  try {
+    let n = 0;
+    for (const {
+      action,
+      packet,
+      outcome,
+    } of require("../../data/drift.json")) {
+      const p =
+        action === "resolve" ? relay : action === "publish" ? scientist : pilot;
+      if (n > 2) await p.reload();
+      await version(p, n);
+      if (n === 1) {
+        await expect(p.getByText("Send TX", { exact: true })).toBeVisible();
+        await snap(p, "desk");
+        await fits(p);
+      }
+      if (n === 2) {
+        await expect(
+          p.getByText("Pending receipt", { exact: true }),
+        ).toBeVisible();
+        await snap(p, "phone");
+        await fits(p);
+      }
+      if (packet)
+        await p
+          .locator(".choices button")
+          .filter({ hasText: new RegExp("^" + packet + "\\s") })
+          .click();
+      const label = {
+        launch: "Launch dive",
+        send: "Send " + packet,
+        resolve: "Report " + outcome,
+        wait: "Wait",
+        publish: "Publish finding",
+      }[action];
+      await roleButton(p, label).click();
+      await version(p, ++n);
     }
-    if (n === 2) {
-      await expect(
-        p.getByText("Pending receipt", { exact: true }),
-      ).toBeVisible();
-      await snap(p, "phone");
-      await fits(p);
-    }
-    if (packet)
-      await p
-        .locator(".choices button")
-        .filter({ hasText: new RegExp("^" + packet + "\\s") })
-        .click();
-    const label = {
-      launch: "Launch dive",
-      send: "Send " + packet,
-      resolve: "Report " + outcome,
-      wait: "Wait",
-      publish: "Publish finding",
-    }[action];
-    await roleButton(p, label).click();
-    await version(p, ++n);
+    await scientist.getByRole("link", { name: "Signal room" }).click();
+    await expect(
+      scientist.getByRole("heading", { name: "Delayed" }),
+    ).toBeVisible();
+    await expect(scientist.getByText("Pilot send v12")).toBeVisible();
+    await snap(scientist, "published");
+    await scientist
+      .getByRole("combobox", { name: "Evidence" })
+      .selectOption("M");
+    await expect(
+      scientist.getByRole("heading", { name: "Insufficient" }),
+    ).toBeVisible();
+    const download = scientist.waitForEvent("download");
+    await roleButton(scientist, "Export evidence").click();
+    const data = JSON.parse(readFileSync(await (await download).path()));
+    expect([
+      data.events.length,
+      data.state.score.total,
+      data.state.science.verdict,
+    ]).toEqual([20, 107, "Delayed"]);
+    await scientist.goto("/#/dive/" + id + "/signal?v=7");
+    await expect(
+      scientist.getByRole("heading", { name: "Insufficient" }),
+    ).toBeVisible();
+    await pilot.goto("/#/dive/" + id + "/signal?v=7");
+    await expect(pilot.locator(".sig-verdict")).toHaveText(
+      await scientist.locator(".sig-verdict").innerText(),
+      { useInnerText: true },
+    );
+    await expect(pilot.locator(".stats")).toHaveText(
+      await scientist.locator(".stats").innerText(),
+      { useInnerText: true },
+    );
+    await expect(pilot.locator(".sig-pulses")).toHaveText(
+      await scientist.locator(".sig-pulses").innerText(),
+      { useInnerText: true },
+    );
+    console.log("Hearing", id, "v7 and v20", data.release);
+  } finally {
+    for (const p of Object.values(pages)) await p.context().close();
   }
-  await scientist.getByRole("link", { name: "Signal room" }).click();
-  await expect(
-    scientist.getByRole("heading", { name: "Delayed" }),
-  ).toBeVisible();
-  await expect(scientist.getByText("Pilot send v12")).toBeVisible();
-  await snap(scientist, "published");
-  await scientist.getByRole("combobox", { name: "Evidence" }).selectOption("M");
-  await expect(
-    scientist.getByRole("heading", { name: "Insufficient" }),
-  ).toBeVisible();
-  const download = scientist.waitForEvent("download");
-  await roleButton(scientist, "Export evidence").click();
-  const data = JSON.parse(readFileSync(await (await download).path()));
-  expect([
-    data.events.length,
-    data.state.score.total,
-    data.state.science.verdict,
-  ]).toEqual([20, 107, "Delayed"]);
-  await scientist.goto("/#/dive/" + id + "/signal?v=7");
-  await expect(
-    scientist.getByRole("heading", { name: "Insufficient" }),
-  ).toBeVisible();
-  await pilot.goto("/#/dive/" + id + "/signal?v=7");
-  await expect(pilot.locator(".sig-verdict")).toHaveText(
-    await scientist.locator(".sig-verdict").innerText(),
-    { useInnerText: true },
-  );
-  await expect(pilot.locator(".stats")).toHaveText(
-    await scientist.locator(".stats").innerText(),
-    { useInnerText: true },
-  );
-  await expect(pilot.locator(".sig-pulses")).toHaveText(
-    await scientist.locator(".sig-pulses").innerText(),
-    { useInnerText: true },
-  );
-  console.log("Hearing", id, "v7 and v20", data.release);
-  for (const p of Object.values(pages)) await p.context().close();
 });
 test("keyboard launch, decision tree, preview, version link and live recovery", async ({
   page: p,
@@ -153,7 +162,8 @@ test("lost send response survives reload and same-key retry", async ({
     if (route.request().method() !== "POST") return route.continue();
     deliveries.push(route.request().postDataJSON());
     if (deliveries.length === 1) {
-      await route.fetch();
+      const response = await route.fetch();
+      await response.dispose();
       await route.abort("failed");
     } else await route.continue();
   });
