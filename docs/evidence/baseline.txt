@@ -1,0 +1,41 @@
+﻿
+added 276 packages in 14s
+
+> nereid-mission@1.0.0 build
+> tsc && vite build web --outDir ../public --emptyOutDir
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+../public/index.html                   0.41 kB │ gzip:  0.27 kB
+../public/assets/index-GJwY8GI1.css  232.71 kB │ gzip: 31.38 kB
+../public/assets/index-DCmXv1KH.js   298.84 kB │ gzip: 96.49 kB
+✓ built in 1.71s
+
+> nereid-mission@1.0.0 test
+> node --test tests/*.test.cjs
+
+✔ surface starts empty (1.9266ms)
+✔ local origin (0.3226ms)
+✔ local end (0.1516ms)
+✔ bundle value (0.2798ms)
+✔ empty record (0.7091ms)
+✔ link range (0.6325ms)
+✔ available policy (13.5367ms)
+✔ launch (1.8362ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1305.7361
+
+> nereid-mission@1.0.0 check
+> prettier --check src web scripts tests && tsc --noEmit
+
+Checking formatting...
+All matched files use Prettier code style!
